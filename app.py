@@ -38,6 +38,8 @@ INDEX_FILE = os.path.join(HERE, "data", "weekly_index.csv")
 ARTICLES_FILE = os.path.join(HERE, "data", "weekly_articles.csv")
 SNEER_FILE = os.path.join(HERE, "data", "sneer_official.xlsx")     # MAS's own file, uploaded monthly
 WEIGHTS_FILE = os.path.join(HERE, "data", "sneer_weights.csv")     # from sneer_replicate.py
+DECISIONS_FILE = os.path.join(HERE, "data", "mas_decisions.csv")   # one row per MAS decision
+BAND_HALF_WIDTH = 2.0      # % either side of the centre: the market's usual assumption
 
 # ------------------------------------------------------------- house colours
 # Works in light AND dark mode without knowing which one is on:
@@ -954,6 +956,67 @@ def fit_stats(replica, official, fridays):
             "weekly": replica_weekly}
 
 
+@st.cache_data(ttl=3600)
+def load_decisions():
+    table = pd.read_csv(DECISIONS_FILE)
+    table["date"] = pd.to_datetime(table["date"])
+    return table.sort_values("date").reset_index(drop=True)
+
+
+def build_centre(decisions, official, end_day):
+    """The estimated centre of MAS's policy band, day by day (log, %).
+
+    Rules, straight from how MAS describes its decisions:
+      - "re-centre at the prevailing level": the centre jumps to the S$NEER's
+        latest published weekly value before the decision;
+      - otherwise the centre carries on from where it was;
+      - between decisions it rises at the slope (% a year).
+    MAS doesn't publish slope numbers; slope_after_pct holds the market's
+    usual reading of "slightly" (0.5 point) and "very slightly" (0.25 point)."""
+    days = pd.date_range(decisions["date"].iloc[0], end_day, freq="D")
+    rows = []
+    for _, row in decisions.iterrows():
+        rows.append([row["date"], float(row["slope_after_pct"]), row["recentre"] == "yes"])
+    centre_log = None
+    last_day = None
+    slope = 0.0
+    k = 0
+    values = []
+    for day in days:
+        while k < len(rows) and rows[k][0] <= day:
+            decision_day, new_slope, recentre = rows[k]
+            if centre_log is not None:
+                centre_log = centre_log + slope / 100 * (decision_day - last_day).days / 365.25
+                last_day = decision_day
+            if recentre or centre_log is None:
+                before = official[official.index < decision_day]
+                centre_log = math.log(before.iloc[-1])
+                last_day = decision_day
+            slope = new_slope
+            k = k + 1
+        values.append(centre_log + slope / 100 * (day - last_day).days / 365.25)
+    return pd.Series(values, index=days)
+
+
+def fitted_slope(series):
+    """Straight-line trend of log S$NEER, in % a year (simple least squares)."""
+    if len(series) < 8:
+        return float("nan")
+    t = []
+    y = []
+    for day, value in series.items():
+        t.append((day - series.index[0]).days / 365.25)
+        y.append(math.log(value))
+    mean_t = sum(t) / len(t)
+    mean_y = sum(y) / len(y)
+    top = 0.0
+    bottom = 0.0
+    for j in range(len(t)):
+        top = top + (t[j] - mean_t) * (y[j] - mean_y)
+        bottom = bottom + (t[j] - mean_t) ** 2
+    return top / bottom * 100
+
+
 SNEER_SOURCE = ("Source: MAS (weekly S$NEER, published monthly); Yahoo Finance daily FX. "
                 "Replica: own estimate of the basket weights from MAS's index.")
 
@@ -1036,6 +1099,162 @@ with tab_sneer:
         fig.update_yaxes(tickformat=".1f", range=[low - pad, high + pad])
         show(fig)
         source_line(SNEER_SOURCE)
+
+        # ---------------------------------------------- the policy band (basket, band, crawl)
+        if os.path.exists(DECISIONS_FILE):
+            st.divider()
+            decisions = load_decisions()
+            projection_end = max(replica.index[-1], pd.Timestamp(date.today())) + pd.Timedelta(days=75)
+            centre = build_centre(decisions, official, projection_end)
+
+            # where the S$NEER sits: MAS's weekly values, then the replica after them
+            path = official[official.index >= centre.index[0]]
+            tail = replica.rolling(5).mean()
+            tail = tail[tail.index > official.index[-1]].dropna()
+            position = []
+            position_days = []
+            for day, value in path.items():
+                position.append((math.log(value) - centre[day]) * 100)
+                position_days.append(day)
+            tail_position = []
+            for day, value in tail.items():
+                tail_position.append((math.log(value) - centre[day]) * 100)
+            now_position = tail_position[-1] if len(tail_position) > 0 else position[-1]
+
+            last_recentre = decisions[decisions["recentre"] == "yes"]["date"].iloc[-1]
+            since = []
+            for k in range(len(position_days)):
+                if position_days[k] > last_recentre:
+                    since.append(position[k])
+            current_slope = float(decisions["slope_after_pct"].iloc[-1])
+            share_of_band = (now_position + BAND_HALF_WIDTH) / (2 * BAND_HALF_WIDTH) * 100
+
+            chart_header(
+                "The policy band: basket, band and crawl",
+                "MAS steers the S$NEER inside a band that crawls up at a set slope. It changes three settings: "
+                "the slope, the width and the centre. It never publishes the numbers, so this rebuilds the band "
+                "from MAS's own decision history: the centre jumps to the S$NEER's level on each re-centring "
+                "and rises at the slope in between. Width: the usual market assumption of ±2%.",
+                [["Position now", "%s from centre" % signed(now_position, 2, "%"), ORANGE],
+                 ["Slope now", "%.2f%% a year" % current_slope, None],
+                 ["Width", "±%.0f%% (assumed)" % BAND_HALF_WIDTH, None],
+                 ["Since last re-centring (%s)" % last_recentre.strftime("%b %Y"),
+                  "%s to %s" % (signed(min(since), 1, "%"), signed(max(since), 1, "%")), None]],
+                [["line", BLUE, "MAS official", "weekly"], ["line", ORANGE, "Replica", "after MAS's latest"],
+                 ["dash", GREY, "Estimated centre", ""], ["box", LIGHT_GREY, "Band", "±2% around the centre"]])
+            band_periods = {"Since 2020": "2020-03-01", "Since Oct 2022": "2022-09-01", "Last 2 years": None}
+            band_period = st.session_state.get("band_period") or "Since 2020"
+            st.segmented_control("Band period", list(band_periods.keys()), default="Since 2020",
+                                 label_visibility="collapsed", key="band_period")
+            if band_periods[band_period] is None:
+                band_start = pd.Timestamp(date.today()) - pd.Timedelta(days=731)
+            else:
+                band_start = pd.Timestamp(band_periods[band_period])
+
+            c = centre[centre.index >= band_start]
+            upper = []
+            lower = []
+            middle = []
+            for value in c.values:
+                upper.append(math.exp(value + BAND_HALF_WIDTH / 100))
+                lower.append(math.exp(value - BAND_HALF_WIDTH / 100))
+                middle.append(math.exp(value))
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(x=c.index, y=upper, mode="lines", line=dict(width=0), hoverinfo="skip"))
+            fig.add_trace(go.Scatter(x=c.index, y=lower, mode="lines", line=dict(width=0), fill="tonexty",
+                                     fillcolor=RANGE_FILL, hoverinfo="skip"))
+            fig.add_trace(go.Scatter(x=c.index, y=middle, mode="lines", line=dict(color=GREY, width=1.5, dash="dash"),
+                                     hovertemplate="%{y:.2f}<extra>Estimated centre</extra>"))
+            shown = path[path.index >= band_start]
+            fig.add_trace(go.Scatter(x=shown.index, y=shown.values, mode="lines", line=dict(color=BLUE, width=2),
+                                     hovertemplate="%{y:.2f}<extra>MAS official</extra>"))
+            if len(tail) > 0:
+                fig.add_trace(go.Scatter(x=tail.index, y=tail.values, mode="lines", line=dict(color=ORANGE, width=2),
+                                         hovertemplate="%{y:.2f}<extra>Replica</extra>"))
+                end_badge(fig, tail.index[-1], tail.iloc[-1], "%.2f" % tail.iloc[-1], ORANGE)
+            # decisions that changed something, as dashed lines with a short label
+            level = 0
+            for _, row in decisions.iterrows():
+                changed = []
+                if not str(row["slope"]).startswith("Unchanged"):
+                    changed.append("slope " + ("↑" if "Increase" in row["slope"] else
+                                               "↓" if "Reduce" in row["slope"] else "0%"))
+                if row["recentre"] == "yes":
+                    changed.append("re-centre " + ("↓" if "down" in row["centre"] else "↑"))
+                if len(changed) == 0 or row["date"] < band_start:
+                    continue
+                fig.add_vline(x=row["date"], line_color=GREY, line_width=1, line_dash="dot")
+                fig.add_annotation(x=row["date"], y=1.0 - 0.06 * (level % 3), yref="paper",
+                                   text=row["date"].strftime("%b %y") + ": " + ", ".join(changed),
+                                   showarrow=False, xanchor="left", yanchor="bottom", xshift=3,
+                                   font=dict(size=10, color=GREY))
+                level = level + 1
+            house_layout(fig, 470, right_margin=80)
+            fig.update_yaxes(tickformat=".0f")
+            show(fig)
+            source_line("Source: MAS (weekly S$NEER; monetary policy decisions); own estimate of the centre. "
+                        "Slopes are the market's usual reading of MAS's wording, not MAS figures.")
+
+            left, right = st.columns([1, 1], gap="large")
+            with left:
+                chart_header(
+                    "Where the S$NEER sits in the band",
+                    "Distance from the estimated centre, %. Grey lines: the edges of a ±2% band. MAS has kept "
+                    "the S$NEER in the strong half since 2022, near the top. It has gone above +2% at times, so "
+                    "either the band is a little wider (about ±2.5%) or the centre sits a little higher than "
+                    "this rule puts it.",
+                    [["Now", signed(now_position, 2, "%"), ORANGE],
+                     ["Of the way up the band", "%.0f%%" % share_of_band, None],
+                     ["Highest since %s" % last_recentre.strftime("%b %Y"), signed(max(since), 2, "%"), None]],
+                    [["line", BLUE, "MAS official", ""], ["line", ORANGE, "Replica", "after MAS's latest"]])
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=position_days, y=position, mode="lines", line=dict(color=BLUE, width=2),
+                                         hovertemplate="%{y:+.2f}%<extra>MAS official</extra>"))
+                if len(tail_position) > 0:
+                    fig.add_trace(go.Scatter(x=list(tail.index), y=tail_position, mode="lines",
+                                             line=dict(color=ORANGE, width=2),
+                                             hovertemplate="%{y:+.2f}%<extra>Replica</extra>"))
+                    end_badge(fig, tail.index[-1], tail_position[-1], signed(tail_position[-1], 2, "%"), ORANGE)
+                fig.add_hrect(y0=-BAND_HALF_WIDTH, y1=BAND_HALF_WIDTH, fillcolor=RANGE_FILL, line_width=0,
+                              layer="below")
+                for edge, words in [[BAND_HALF_WIDTH, "Top of band (strong SGD)"],
+                                    [-BAND_HALF_WIDTH, "Bottom of band (weak SGD)"]]:
+                    fig.add_hline(y=edge, line_color=GREY, line_width=1)
+                    fig.add_annotation(x=0, xref="paper", y=edge, text=words, showarrow=False, xanchor="left",
+                                       yanchor="bottom" if edge > 0 else "top", font=dict(size=10, color=GREY))
+                zero_line(fig)
+                house_layout(fig, 380, right_margin=80)
+                fig.update_yaxes(tickformat="+.1f", ticksuffix="%", range=[-3, 3.2])
+                show(fig)
+            with right:
+                chart_header(
+                    "Checking the slopes",
+                    "For each policy setting since 2020: the slope the market reads into MAS's wording, and the "
+                    "trend the S$NEER actually followed. Long periods should roughly match; short ones are noisy.",
+                    [], [])
+                rows = []
+                changes = decisions[(decisions["slope"].str.startswith("Unchanged") == False) |
+                                    (decisions["recentre"] == "yes")].reset_index(drop=True)
+                for k in range(len(changes)):
+                    start_day = changes["date"].iloc[k]
+                    if k + 1 < len(changes):
+                        end_day = changes["date"].iloc[k + 1]
+                    else:
+                        end_day = official.index[-1]
+                    piece = official[(official.index > start_day) & (official.index <= end_day)]
+                    rows.append({"From": start_day.strftime("%d %b %Y"),
+                                 "Decision": changes["slope"].iloc[k] + (
+                                     "; re-centre" if changes["recentre"].iloc[k] == "yes" else ""),
+                                 "Assumed slope": float(changes["slope_after_pct"].iloc[k]),
+                                 "Actual trend": fitted_slope(piece),
+                                 "Weeks": len(piece)})
+                st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch", height=390,
+                             column_config={
+                                 "Assumed slope": st.column_config.NumberColumn(format="%.2f%%"),
+                                 "Actual trend": st.column_config.NumberColumn(format="%+.2f%%"),
+                                 "Weeks": st.column_config.NumberColumn(width="small")})
+            source_line("Source: MAS; own estimates. MAS publishes the direction of each change "
+                        "(e.g. \"increase slightly\"), never the numbers.")
 
         st.divider()
         left, right = st.columns([1, 1], gap="large")
