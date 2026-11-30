@@ -1,0 +1,23 @@
+date,slope,width,centre,slope_after_pct,recentre
+2020-03-30,Set at 0%,Unchanged,Re-centre downwards to prevailing level,0.0,yes
+2020-10-14,Unchanged,Unchanged,Unchanged,0.0,no
+2021-04-14,Unchanged,Unchanged,Unchanged,0.0,no
+2021-10-14,Increase slightly,Unchanged,Unchanged,0.5,no
+2022-01-25,Increase slightly (off-cycle),Unchanged,Unchanged,1.0,no
+2022-04-14,Increase slightly,Unchanged,Re-centre upwards to prevailing level,1.5,yes
+2022-07-14,Unchanged (off-cycle),Unchanged,Re-centre upwards to prevailing level,1.5,yes
+2022-10-14,Unchanged,Unchanged,Re-centre upwards to prevailing level,1.5,yes
+2023-04-14,Unchanged,Unchanged,Unchanged,1.5,no
+2023-10-13,Unchanged,Unchanged,Unchanged,1.5,no
+2024-01-29,Unchanged,Unchanged,Unchanged,1.5,no
+2024-04-12,Unchanged,Unchanged,Unchanged,1.5,no
+2024-07-26,Unchanged,Unchanged,Unchanged,1.5,no
+2024-10-14,Unchanged,Unchanged,Unchanged,1.5,no
+2025-01-24,Reduce slightly,Unchanged,Unchanged,1.0,no
+2025-04-14,Reduce slightly,Unchanged,Unchanged,0.5,no
+2025-07-30,Unchanged,Unchanged,Unchanged,0.5,no
+2025-10-14,Unchanged,Unchanged,Unchanged,0.5,no
+2026-01-29,Unchanged,Unchanged,Unchanged,0.5,no
+2026-04-14,Increase slightly,Unchanged,Unchanged,1.0,no
+2026-07-27,Increase very slightly,Unchanged,Unchanged,1.25,no
+2026-10-14,Unchanged,Unchanged,Unchanged,1.25,no
