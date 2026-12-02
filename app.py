@@ -39,6 +39,8 @@ ARTICLES_FILE = os.path.join(HERE, "data", "weekly_articles.csv")
 SNEER_FILE = os.path.join(HERE, "data", "sneer_official.xlsx")     # MAS's own file, uploaded monthly
 WEIGHTS_FILE = os.path.join(HERE, "data", "sneer_weights.csv")     # from sneer_replicate.py
 DECISIONS_FILE = os.path.join(HERE, "data", "mas_decisions.csv")   # one row per MAS decision
+STATEMENTS_FILE = os.path.join(HERE, "data", "mas_statements.csv") # forecasts + drivers, one row per statement
+INFLATION_FILE = os.path.join(HERE, "data", "sg_inflation.csv")    # actual core / headline inflation
 BAND_HALF_WIDTH = 2.0      # % either side of the centre: the market's usual assumption
 
 # ------------------------------------------------------------- house colours
@@ -418,7 +420,8 @@ if index_row is not None:
     headline = headline + " The MAS Hawkishness Index read <b>%s</b> (%s)." % (signed(value), tone)
 st.markdown("<div class='headline'>%s</div>" % headline, unsafe_allow_html=True)
 
-tab_markets, tab_index, tab_sneer = st.tabs(["Markets", "MAS Hawkishness Index", "S$NEER tracker"],
+tab_markets, tab_index, tab_policy, tab_sneer = st.tabs(["Markets", "MAS Hawkishness Index",
+                                                         "MAS policy & inflation", "S$NEER tracker"],
                                                default="MAS Hawkishness Index")
 
 MARKET_SOURCE = ("Source: Yahoo Finance, daily closes. Last updated %s."
@@ -1473,4 +1476,168 @@ replica fills the gap every day, so you can see where the SGD sits now, not wher
 **Monthly update (about 2 minutes):** download the S$NEER Excel file from MAS's statistics page in the
 first week of the month, rename it `sneer_official.xlsx`, and upload it into the repo's `data/`
 folder (replacing the old one). The dashboard picks it up automatically.
+""")
+
+
+# =====================================================================
+#                       MAS POLICY & INFLATION TAB
+# =====================================================================
+MAS_LINKS = [
+    ["Monetary policy statements", "https://www.mas.gov.sg/monetary-policy"],
+    ["Past policy decisions", "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions"],
+    ["MAS Core Inflation data", "https://www.mas.gov.sg/statistics/mas-core-inflation"],
+    ["Release calendar (next decision)", "https://www.mas.gov.sg/monetary-policy/advance-release-calendar"],
+]
+
+
+def range_text(low, high):
+    if is_missing(low):
+        return "–"
+    if low == high:
+        return "about %.1f%%" % low
+    return "%.1f–%.1f%%" % (low, high)
+
+
+with tab_policy:
+    if not os.path.exists(STATEMENTS_FILE) or not os.path.exists(INFLATION_FILE):
+        st.info("Upload data/mas_statements.csv and data/sg_inflation.csv to show this tab.")
+    else:
+        statements = pd.read_csv(STATEMENTS_FILE)
+        statements["date"] = pd.to_datetime(statements["date"])
+        statements = statements.sort_values("date").reset_index(drop=True)
+        actual = pd.read_csv(INFLATION_FILE)
+        actual["start"] = pd.to_datetime(actual["start"])
+        actual["end"] = pd.to_datetime(actual["end"])
+        latest = statements.iloc[-1]
+        latest_actual = actual.iloc[-1]
+
+        # links to MAS, as a row of small grey links
+        links_html = "<div class='legend' style='margin:0.6rem 0 0.2rem 0'>"
+        for words, url in MAS_LINKS:
+            links_html = links_html + ("<span class='legend-item'><a href='%s' target='_blank' "
+                                       "style='color:%s;font-weight:600;text-decoration:none'>%s ↗</a></span>"
+                                       % (url, ORANGE, words))
+        st.markdown(links_html + "</div>", unsafe_allow_html=True)
+
+        next_note = ""
+        if not is_missing(latest["next_year"]):
+            next_note = " · %d: %s" % (int(latest["next_year"]),
+                                        range_text(latest["next_core_low"], latest["next_core_high"]))
+        kpi_row([
+            ["Latest decision", latest["date"].strftime("%d %b %Y"), latest["decision"]],
+            ["Slope now", "%.2f%%" % float(load_decisions()["slope_after_pct"].iloc[-1])
+             if os.path.exists(DECISIONS_FILE) else "–", "a year (market reading of MAS's wording)"],
+            ["MAS core forecast, %d" % int(latest["year"]), range_text(latest["core_low"], latest["core_high"]),
+             "headline %s%s" % (range_text(latest["headline_low"], latest["headline_high"]), next_note)],
+            ["Latest core inflation", "%.1f%%" % latest_actual["core"],
+             "%s · headline %s" % (latest_actual["period"],
+                                   "–" if is_missing(latest_actual["headline"]) else "%.1f%%" % latest_actual["headline"])],
+        ])
+
+        # ---------------------------------------------- forecasts vs outturns
+        left, right = st.columns([3, 2], gap="large")
+        with left:
+            chart_header(
+                "MAS's inflation forecasts, and what actually happened",
+                "Each bar is the range MAS gave for core inflation in that year, at each policy statement. "
+                "The line is actual MAS core inflation (period averages MAS reported, then monthly).",
+                [["2025 core (actual)", "0.7%", None],
+                 ["2026 forecast now", range_text(latest["core_low"], latest["core_high"]), ORANGE],
+                 ["Latest", "%.1f%% (%s)" % (latest_actual["core"], latest_actual["period"]), None]],
+                [["box", LIGHT_GREY, "Forecast for 2025", ""], ["box", LIGHT_ORANGE, "Forecast for 2026", ""],
+                 ["box", BLUE, "Forecast for 2027", ""], ["line", ORANGE, "Actual core inflation", ""]])
+            fig = go.Figure()
+            day_ms = 24 * 3600 * 1000
+            for _, row in statements.iterrows():
+                pairs = [[int(row["year"]), row["core_low"], row["core_high"], 0]]
+                if not is_missing(row["next_year"]):
+                    pairs.append([int(row["next_year"]), row["next_core_low"], row["next_core_high"], 14])
+                for year, low, high, shift in pairs:
+                    if year == 2025:
+                        colour = LIGHT_GREY
+                    elif year == 2026:
+                        colour = LIGHT_ORANGE
+                    else:
+                        colour = BLUE
+                    height = max(high - low, 0.06)          # a point forecast still shows as a thin bar
+                    fig.add_trace(go.Bar(
+                        x=[row["date"] + pd.Timedelta(days=shift)], y=[height], base=[low], width=[12 * day_ms],
+                        marker=dict(color=colour), opacity=0.9,
+                        hovertemplate="%s statement: %d core %s<extra></extra>" % (
+                            row["date"].strftime("%b %Y"), year, range_text(low, high))))
+            middles = []
+            for _, row in actual.iterrows():
+                middles.append(row["start"] + (row["end"] - row["start"]) / 2)
+            fig.add_trace(go.Scatter(x=middles, y=actual["core"], mode="lines+markers",
+                                     line=dict(color=ORANGE, width=2.5), marker=dict(size=7, color=ORANGE),
+                                     customdata=actual["period"],
+                                     hovertemplate="%{customdata}: <b>%{y:.1f}%</b><extra>Actual core</extra>"))
+            end_badge(fig, middles[-1], actual["core"].iloc[-1], "%.1f%%" % actual["core"].iloc[-1], ORANGE)
+            house_layout(fig, 420, hover="closest", right_margin=70)
+            fig.update_layout(barmode="overlay")
+            fig.update_xaxes(showspikes=False)
+            fig.update_yaxes(ticksuffix="%", tickformat=".1f", range=[0, 2.9])
+            show(fig)
+            source_line("Source: MAS monetary policy statements; MAS/MTI consumer price releases.")
+
+        # ---------------------------------------------- drivers in MAS's own words
+        with right:
+            chart_header(
+                "What MAS says drives inflation now",
+                "From the latest statement (%s): the risks MAS itself lists." % latest["date"].strftime("%d %b %Y"),
+                [], [])
+            html = ""
+            for title, column, arrow, colour in [["Could push inflation up", "risks_up", "▲", ORANGE],
+                                                 ["Could push inflation down", "risks_down", "▼", BLUE]]:
+                text = latest[column]
+                if is_missing(text):
+                    continue
+                html = html + "<div class='kpi-label' style='margin-top:0.6rem'>%s</div>" % title
+                for item in str(text).split(";"):
+                    html = html + ("<div style='margin:0.35rem 0;font-size:0.92rem'>"
+                                   "<span style='color:%s;font-weight:700'>%s</span>&nbsp; %s</div>"
+                                   % (colour, arrow, item.strip()))
+            html = html + ("<div class='kpi-label' style='margin-top:0.9rem'>Since then</div>"
+                           "<div style='margin:0.35rem 0;font-size:0.92rem'>Core inflation %s in %s "
+                           "(headline %s). %s.</div>" % (
+                               "%.1f%%" % latest_actual["core"], latest_actual["period"],
+                               "–" if is_missing(latest_actual["headline"]) else "%.1f%%" % latest_actual["headline"],
+                               str(latest_actual["note"]).replace("MAS/MTI monthly release", "").strip(" ()")
+                               .capitalize() or "Latest monthly release"))
+            st.markdown(html, unsafe_allow_html=True)
+            source_line("Source: MAS monetary policy statement, %s." % latest["date"].strftime("%B %Y"))
+
+        st.divider()
+
+        # ---------------------------------------------- every statement, with links
+        chart_header(
+            "Every policy statement since 2025",
+            "Decision, MAS's core and headline forecasts for the year, and the story MAS told. Click a link "
+            "to read the full statement.", [], [])
+        rows = []
+        for k in range(len(statements) - 1, -1, -1):
+            row = statements.iloc[k]
+            rows.append({"Date": row["date"].strftime("%d %b %Y"),
+                         "Decision": row["decision"],
+                         "Core forecast": "%d: %s" % (int(row["year"]), range_text(row["core_low"], row["core_high"])),
+                         "Headline forecast": range_text(row["headline_low"], row["headline_high"]),
+                         "What MAS said": row["summary"],
+                         "Statement": row["link"]})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                     column_config={
+                         "Date": st.column_config.TextColumn(width="small"),
+                         "Core forecast": st.column_config.TextColumn(width="small"),
+                         "Headline forecast": st.column_config.TextColumn(width="small"),
+                         "What MAS said": st.column_config.TextColumn(width="large"),
+                         "Statement": st.column_config.LinkColumn(display_text="read ↗", width="small")})
+        source_line("Source: MAS monetary policy statements. Older decisions (back to 2020): "
+                    "see the policy band section in the S$NEER tracker tab.")
+
+        with st.expander("How to update this tab"):
+            st.markdown("""
+- **After each MAS policy statement** (four a year): add one row to `data/mas_statements.csv`
+  (date, decision, forecast ranges, a one-line summary, the risks MAS lists, the link) and one row to
+  `data/mas_decisions.csv`.
+- **Every month, around the 23rd** (MAS/MTI release consumer prices): add one row to
+  `data/sg_inflation.csv` with the month's core and headline inflation.
 """)
