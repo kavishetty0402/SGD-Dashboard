@@ -599,10 +599,10 @@ week_end,id,group,headline
 2026-12-06,4004,4050,"BOJ to raise rates in December, may reach 2.25% in 2027: former exec Maeda"
 2026-12-06,3999,3999,"Asian stocks, Nasdaq futures rise as AI rebounds"
 2026-12-06,4016,4016,"More Singapore employers plan 5 to 7% pay hikes, bigger bonuses in 2027: survey"
-2026-12-06,4013,4097,Major Opec+ members end meeting without disclosing 2027 production targets
-2026-12-06,4010,4229,Nasdaq-100 slides into correction as AI doubts and inflation collide
-2026-12-06,4009,4097,How the world is loosening Hormuz’s grip on oil
-2026-12-06,4006,4097,Yemen’s Houthis say they attacked Saudi Arabia’s Jeddah port
+2026-12-06,4013,4013,Major Opec+ members end meeting without disclosing 2027 production targets
+2026-12-06,4010,4010,Nasdaq-100 slides into correction as AI doubts and inflation collide
+2026-12-06,4009,4009,How the world is loosening Hormuz’s grip on oil
+2026-12-06,4006,4013,Yemen’s Houthis say they attacked Saudi Arabia’s Jeddah port
 2026-12-06,4206,4206,Japan's corporate capex accelerates in Q3 on AI-led investment strength
 2026-12-06,4205,4206,"Japan manufacturing growth picks up in November, PMI shows"
 2026-12-06,4203,4005,Oil edges higher as Mideast disruptions counter supply glut concern
@@ -610,8 +610,8 @@ week_end,id,group,headline
 2026-12-06,4167,4167,South Korea’s November exports double to record on chip boom
 2026-12-06,4097,4097,"Asian stocks rise on AI trade, bonds hold losses"
 2026-12-06,4089,4089,China imposes export controls on certain robots and related technology
-2026-12-06,4083,4206,"Asia’s factory activity expands, outlook clouded by AI uncertainty"
-2026-12-06,4074,4089,Malaysia asks US for Nvidia chip buyer list to enforce curbs
+2026-12-06,4083,4083,"Asia’s factory activity expands, outlook clouded by AI uncertainty"
+2026-12-06,4074,4074,Malaysia asks US for Nvidia chip buyer list to enforce curbs
 2026-12-06,4069,4069,China extends visa-free policy to end-2028
 2026-12-06,4187,4050,Bank of Japan chief signals strong chance of December rate hike
 2026-12-06,4186,4186,China’s factory activity extends decline as slowdown spreads
@@ -621,17 +621,27 @@ week_end,id,group,headline
 2026-12-06,4132,4172,India’s GDP growth beats forecasts as consumers keep spending
 2026-12-06,4131,4131,Diesel prices are the thing to watch for signs of hidden inflation
 2026-12-06,4129,4129,"US dollar hovers near 20-month high on AI rally, hawkish Fed bets"
-2026-12-06,4123,4229,US stocks open higher as AI recovery continues after choppy run
+2026-12-06,4123,4097,US stocks open higher as AI recovery continues after choppy run
 2026-12-06,4114,4005,Oil edges higher as Mideast disruptions counter supply glut concern
 2026-12-06,4108,4108,US warns on rising risks as China rules target supply chains
 2026-12-06,4320,4320,Indonesia’s rupiah hits record low as energy costs spike
-2026-12-06,4313,4234,Singapore factory activity rises in November as manufacturers push to fulfil higher orders
+2026-12-06,4313,4313,Singapore factory activity rises in November as manufacturers push to fulfil higher orders
 2026-12-06,4244,4244,Australia’s economy slows in Q3 under weight of higher interest rates
-2026-12-06,4242,4229,Nvidia CFO Colette Kress says momentum intact after Jensen Huang drama
+2026-12-06,4242,4242,Nvidia CFO Colette Kress says momentum intact after Jensen Huang drama
 2026-12-06,4239,4239,Wall Street sees US growth slowing in 2027 as AI boom fades
 2026-12-06,4236,4236,"China confident in achieving 2026 economic targets, premier says"
-2026-12-06,4234,4234,Singapore PMI edges up to 51.5 in November in step with Asean upturn
-2026-12-06,4229,4229,"S&P 500, Nasdaq open lower as AI rebound fizzles, Fed in focus"
-2026-12-06,4308,4089,Look beyond AI infrastructure boom for next investment winners: BlackRock
-2026-12-06,4298,4229,Wall Street ends higher as bruised AI trade steadies
+2026-12-06,4234,4313,Singapore PMI edges up to 51.5 in November in step with Asean upturn
+2026-12-06,4229,4097,"S&P 500, Nasdaq open lower as AI rebound fizzles, Fed in focus"
+2026-12-06,4308,4239,Look beyond AI infrastructure boom for next investment winners: BlackRock
+2026-12-06,4298,4097,Wall Street ends higher as bruised AI trade steadies
 2026-12-06,4296,4005,Oil jumps as Mideast attacks loom over warnings of 2027 surplus
+2026-12-06,4468,4005,Oil rises for third day on report of intensified Hormuz clashes
+2026-12-06,4423,4242,Nvidia’s scandal gives US Congress the mandate to lock in export controls
+2026-12-06,4420,4420,Singapore businesses more cautious about economic outlook in Q3: SBF poll
+2026-12-06,4413,4413,Indonesia’s Bahlil proposes price of US$0.27 per kWh for electricity exports to Singapore
+2026-12-06,4411,4411,Singapore’s hiring momentum surpasses its salary growth: Marsh
+2026-12-06,4408,4408,"Supersized El Nino to persist into 2027, prolonging extreme weather risk: World Meteorological Organization"
+2026-12-06,4385,4385,"Apac now home to the most billionaires globally, leads push into high-risk ‘moonshot’ investments: UBS"
+2026-12-06,4369,4369,US weekly jobless claims drop to 57.5-year low
+2026-12-06,4444,4005,Oil rises for a third day as Gulf shipping attacks increase supply worries
+2026-12-06,4438,4438,"Salesforce gives outlook that misses estimates, fuelling malaise"
