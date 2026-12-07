@@ -608,7 +608,7 @@ week_end,id,group,headline
 2026-12-06,4203,4005,Oil edges higher as Mideast disruptions counter supply glut concern
 2026-12-06,4196,4196,SocGen prepares for slowdown in AI-driven data centre financing
 2026-12-06,4167,4167,South Korea’s November exports double to record on chip boom
-2026-12-06,4097,4123,"Asian stocks rise on AI trade, bonds hold losses"
+2026-12-06,4097,3999,"Asian stocks rise on AI trade, bonds hold losses"
 2026-12-06,4089,4089,China imposes export controls on certain robots and related technology
 2026-12-06,4083,4206,"Asia’s factory activity expands, outlook clouded by AI uncertainty"
 2026-12-06,4074,4074,Malaysia asks US for Nvidia chip buyer list to enforce curbs
@@ -621,7 +621,7 @@ week_end,id,group,headline
 2026-12-06,4132,4172,India’s GDP growth beats forecasts as consumers keep spending
 2026-12-06,4131,4131,Diesel prices are the thing to watch for signs of hidden inflation
 2026-12-06,4129,4129,"US dollar hovers near 20-month high on AI rally, hawkish Fed bets"
-2026-12-06,4123,4123,US stocks open higher as AI recovery continues after choppy run
+2026-12-06,4123,4010,US stocks open higher as AI recovery continues after choppy run
 2026-12-06,4114,4005,Oil edges higher as Mideast disruptions counter supply glut concern
 2026-12-06,4108,4108,US warns on rising risks as China rules target supply chains
 2026-12-06,4320,4320,Indonesia’s rupiah hits record low as energy costs spike
@@ -630,10 +630,10 @@ week_end,id,group,headline
 2026-12-06,4242,4242,Nvidia CFO Colette Kress says momentum intact after Jensen Huang drama
 2026-12-06,4239,4239,Wall Street sees US growth slowing in 2027 as AI boom fades
 2026-12-06,4236,4236,"China confident in achieving 2026 economic targets, premier says"
-2026-12-06,4234,4234,Singapore PMI edges up to 51.5 in November in step with Asean upturn
-2026-12-06,4229,4123,"S&P 500, Nasdaq open lower as AI rebound fizzles, Fed in focus"
+2026-12-06,4234,4313,Singapore PMI edges up to 51.5 in November in step with Asean upturn
+2026-12-06,4229,3999,"S&P 500, Nasdaq open lower as AI rebound fizzles, Fed in focus"
 2026-12-06,4308,4308,Look beyond AI infrastructure boom for next investment winners: BlackRock
-2026-12-06,4298,4123,Wall Street ends higher as bruised AI trade steadies
+2026-12-06,4298,3999,Wall Street ends higher as bruised AI trade steadies
 2026-12-06,4296,4005,Oil jumps as Mideast attacks loom over warnings of 2027 surplus
 2026-12-06,4468,4005,Oil rises for third day on report of intensified Hormuz clashes
 2026-12-06,4423,4242,Nvidia’s scandal gives US Congress the mandate to lock in export controls
@@ -642,10 +642,10 @@ week_end,id,group,headline
 2026-12-06,4411,4411,Singapore’s hiring momentum surpasses its salary growth: Marsh
 2026-12-06,4408,4408,"Supersized El Nino to persist into 2027, prolonging extreme weather risk: World Meteorological Organization"
 2026-12-06,4385,4385,"Apac now home to the most billionaires globally, leads push into high-risk ‘moonshot’ investments: UBS"
-2026-12-06,4369,4369,US weekly jobless claims drop to 57.5-year low
+2026-12-06,4369,4408,US weekly jobless claims drop to 57.5-year low
 2026-12-06,4444,4005,Oil rises for a third day as Gulf shipping attacks increase supply worries
 2026-12-06,4438,4438,"Salesforce gives outlook that misses estimates, fuelling malaise"
-2026-12-06,4604,4123,Stocks struggle as cyber and AI fears hit sentiment ahead of payrolls data
+2026-12-06,4604,3999,Stocks struggle as cyber and AI fears hit sentiment ahead of payrolls data
 2026-12-06,4601,4005,Oil extends decline as rising US inventories offset Middle East disruptions
 2026-12-06,4598,4598,"BOJ sees rising inflation risks, but no wage-price spiral, sources say"
 2026-12-06,4595,4595,"AI adoption could boost euro zone productivity sharply, ECB's Vujcic says"
@@ -657,14 +657,23 @@ week_end,id,group,headline
 2026-12-06,4532,4532,China set to map out 2027 economic plans under US tech curbs
 2026-12-06,4576,4385,"Apac now home to the most billionaires globally, leads push into high-risk ‘moonshot’ investments: UBS"
 2026-12-06,4573,4005,Oil extends decline as rising US supply offsets Middle East disruptions
-2026-12-06,4663,4123,Wall Street records sharp drop as Nvidia sparks fresh AI worries
+2026-12-06,4663,3999,Wall Street records sharp drop as Nvidia sparks fresh AI worries
 2026-12-06,4639,4005,"Oil continues slump amid equities decline, seasonal trading dip"
 2026-12-06,4668,4653,OECD hikes global growth outlook despite energy shock
 2026-12-06,4667,4667,US economy unexpectedly shed jobs in November; unemployment rate falls to 4%
 2026-12-06,4657,4657,New US chip curbs prompt tighter bank scrutiny of Asia AI data centre financing
 2026-12-06,4653,4653,OECD lifts global growth forecasts as economy weathers energy shock
 2026-12-06,4646,4667,US economy unexpectedly sheds jobs in November; unemployment rate falls to 4%
-2026-12-06,4645,4123,"Nasdaq slides as Nvidia, OpenAI fuel fresh AI jitters on Wall Street"
-2026-12-06,4642,4123,Wall Street records sharp drop as Nvidia sparks fresh AI worries
+2026-12-06,4645,3999,"Nasdaq slides as Nvidia, OpenAI fuel fresh AI jitters on Wall Street"
+2026-12-06,4642,3999,Wall Street records sharp drop as Nvidia sparks fresh AI worries
 2026-12-06,4711,4711,US Federal Reserve expected to raise rates as inflation bites
 2026-12-06,4704,4704,"Saudi Arabia cuts January crude prices for Asia to decades low, document shows"
+2026-12-06,4799,4598,"BOJ has told Japan government it plans to raise rate to 1.5% next week, Kyodo reports"
+2026-12-06,4772,4772,"US Fed expected to raise rates on Dec 9, with inflation and home sales data also due"
+2026-12-06,4758,4598,Bank of Japan tells Japan government it plans to raise rate to 1.5% next week: Kyodo
+2026-12-13,4795,4795,Battery maker LG Energy Solution suspends global production after cyberattack
+2026-12-13,4784,4784,Abu Dhabi energy giant well placed to boost crude oil supply to Singapore: Acting chief
+2026-12-13,4732,4732,Oil steady after two-day drop as Middle East hostilities persist
+2026-12-13,4730,4730,Taiwan working with US to investigate transshipment of AI servers to China
+2026-12-13,4743,4743,A skyscraper in Saudi Arabia’s capital is hit by Iran-backed Houthis as regional tensions rise
+2026-12-13,4742,4742,"China AI performance gap with US likely to widen on new chip curbs, says report"
