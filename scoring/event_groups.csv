@@ -673,7 +673,7 @@ week_end,id,group,headline
 2026-12-06,4758,4598,Bank of Japan tells Japan government it plans to raise rate to 1.5% next week: Kyodo
 2026-12-13,4795,4795,Battery maker LG Energy Solution suspends global production after cyberattack
 2026-12-13,4784,4784,Abu Dhabi energy giant well placed to boost crude oil supply to Singapore: Acting chief
-2026-12-13,4732,4732,Oil steady after two-day drop as Middle East hostilities persist
+2026-12-13,4732,4743,Oil steady after two-day drop as Middle East hostilities persist
 2026-12-13,4730,4730,Taiwan working with US to investigate transshipment of AI servers to China
 2026-12-13,4743,4743,A skyscraper in Saudi Arabia’s capital is hit by Iran-backed Houthis as regional tensions rise
 2026-12-13,4742,4742,"China AI performance gap with US likely to widen on new chip curbs, says report"
@@ -685,12 +685,12 @@ week_end,id,group,headline
 2026-12-13,4836,4836,Asian stocks drop on AI trade woes; Bitcoin slide
 2026-12-13,4827,4827,China’s trade surplus edges closer to 2025’s record as November exports soar
 2026-12-13,4825,4825,The great game of squeezing AI compute access has intensified
-2026-12-13,4917,4732,"Singapore retail sales rise for ninth straight month in October, but department store sales slide"
+2026-12-13,4917,4743,"Singapore retail sales rise for ninth straight month in October, but department store sales slide"
 2026-12-13,4915,4915,"China property stocks jump as Politburo pledges support for housing, capital markets"
-2026-12-13,4891,4732,Oil gains after two-day drop as Middle East hostilities persist
-2026-12-13,4885,4732,"Singapore retail sales grow 1.5% in October, unchanged from September"
+2026-12-13,4891,4743,Oil gains after two-day drop as Middle East hostilities persist
+2026-12-13,4885,4743,"Singapore retail sales grow 1.5% in October, unchanged from September"
 2026-12-13,4870,4870,"US Federal Reserve, Bank of Canada to kick off year-end round of rate hikes"
-2026-12-13,4868,4915,China vows to push industrial upgrading as exports carry its economy
+2026-12-13,4868,4868,China vows to push industrial upgrading as exports carry its economy
 2026-12-13,4864,4915,"China property counters jump as Politburo pledges support for housing, capital markets"
 2026-12-13,4861,4870,Fed’s Warsh likely to raise rates once again this week as inflation remains high
 2026-12-13,4860,4860,South-east Asia top choice for businesses planning expansion abroad: UOB survey
@@ -699,7 +699,7 @@ week_end,id,group,headline
 2026-12-13,4849,4849,Oil extends decline as surplus concern outweighs Hormuz shipping risk
 2026-12-13,4843,4843,Singapore firms more upbeat about hiring prospects: ManpowerGroup
 2026-12-13,5053,5053,Japan manufacturers' confidence eases from five-year high in December: Reuters poll
-2026-12-13,5050,4849,"Oil prices inch up amid shipping risks, even as US crude stocks rise"
+2026-12-13,5050,5050,"Oil prices inch up amid shipping risks, even as US crude stocks rise"
 2026-12-13,5041,5041,BOJ's Ueda vows to keep raising rates to hit 2% inflation target
 2026-12-13,4981,4933,Japan’s economy revised down sharply on temporary factors
 2026-12-13,4976,4976,"China‘s producer price inflation eases in November amid lower oil prices, soft demand"
@@ -708,10 +708,10 @@ week_end,id,group,headline
 2026-12-13,5073,5073,Overseas shopping boom drives surge in cross-border parcels for Singapore logistics firms
 2026-12-13,5038,5038,Fewer Chinese businesses plan to increase investment in Singapore next year: Survey
 2026-12-13,5009,5009,China’s share of global chip FDI plunges from 43% to 3%: OECD
-2026-12-13,4995,4849,Oil prices rise as Middle East supply concerns offset demand fears
+2026-12-13,4995,4933,Oil prices rise as Middle East supply concerns offset demand fears
 2026-12-13,4987,4987,Singapore’s growth to moderate to 3.5% in 2027 as AI boom continues at slower pace: DBS
-2026-12-13,5201,4849,Oil edges down on excess supply expectations
-2026-12-13,5197,4849,Dollar heads towards 21-month highs after Fed raises rates
+2026-12-13,5201,5050,Oil edges down on excess supply expectations
+2026-12-13,5197,4870,Dollar heads towards 21-month highs after Fed raises rates
 2026-12-13,5188,5188,Japan deepens Middle East oil ties despite Iran war risks
 2026-12-13,5173,4987,Singapore’s growth to moderate to 3.5% in 2027 as AI boom continues at slower pace: DBS
 2026-12-13,5171,4870,"US Fed raises rates, sees more hikes coming; Warsh says inflation is too high"
@@ -723,4 +723,20 @@ week_end,id,group,headline
 2026-12-13,5124,5124,US existing-home sales tumble to nearly 16.5-year low in November
 2026-12-13,5123,4870,"US Federal Reserve raises rates by quarter percentage point, sees more hikes in 2027"
 2026-12-13,5122,5122,"Retrenchments, rewards and your job in 2027"
-2026-12-13,5119,5119,Oil settles US$1 lower on hefty US crude stock build
+2026-12-13,5119,5050,Oil settles US$1 lower on hefty US crude stock build
+2026-12-13,5317,5050,"Oil falls 5% after US House vote to curb Iran war, Netanyahu ouster"
+2026-12-13,5316,5316,Japan core inflation seen above BOJ price target for third month: Reuters poll
+2026-12-13,5312,5312,"SK Group chairman sees robust memory chip demand backed by AI agents, humanoid robots"
+2026-12-13,5305,5305,"Global equity funds see renewed outflows on AI concerns, Fed rate hike bets"
+2026-12-13,5295,5251,Tech stocks lead fresh rout across Asian markets as AI fears grow
+2026-12-13,5294,5294,Nvidia chip prices jump in China black market after US curbs
+2026-12-13,5258,5258,Gold holds decline as stubborn US inflation fuels rate hike bets
+2026-12-13,5254,5254,"Hong Kong growth tipped to slow in 2027 on fading AI boom, but resilient China demand offers support"
+2026-12-13,5251,5251,AI sell-off sends Asian stocks tumbling as bonds jump
+2026-12-13,5244,4870,How the Fed moved from division to unanimity
+2026-12-13,5238,5251,Treasuries extend gains as tech stock losses fuel haven bids
+2026-12-13,5282,5086,Has the Fed underestimated dangers of rate hikes in debt-fuelled AI boom?
+2026-12-13,5270,4870,"US consumer prices fall 0.1% on cheaper gas, core CPI eases"
+2026-12-13,5269,4870,Wall Street opens lower after inflation data fuels rate-hike bets
+2026-12-13,5266,5050,"Oil falls after US House vote to curb Iran war, Netanyahu ouster"
+2026-12-13,5263,5263,Trump says US will extend its trade truce with China
