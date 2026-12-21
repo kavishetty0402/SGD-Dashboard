@@ -756,15 +756,15 @@ week_end,id,group,headline
 2026-12-20,5473,5473,"Iran says mines hit five tankers in Strait of Hormuz, US denies any ships hit"
 2026-12-20,5470,5470,US Fed’s Neel Kashkari denies signs that AI industry is a ‘complete bubble’
 2026-12-20,5469,5469,Philadelphia Semiconductor Index may see downward momentum weakening
-2026-12-20,5667,5564,"Economists expect Singapore's economy to grow 3.8% in 2027, flag potential AI bubble burst as key risk: MAS survey"
+2026-12-20,5667,5667,"Economists expect Singapore's economy to grow 3.8% in 2027, flag potential AI bubble burst as key risk: MAS survey"
 2026-12-20,5648,5615,Memory chip prices set to slide from 2028 as supply outpaces demand
 2026-12-20,5647,5647,"Nvidia halts China shipments of several AI chips that meet US export rules, sources say"
 2026-12-20,5622,5622,"Asia stocks hit 3-week low as Nvidia, Oracle add to AI worries"
-2026-12-20,5620,5564,Economists lift Singapore’s 2027 GDP forecast to 3.8% as AI-driven growth holds: MAS survey
+2026-12-20,5620,5620,Economists lift Singapore’s 2027 GDP forecast to 3.8% as AI-driven growth holds: MAS survey
 2026-12-20,5615,5615,Memory chip prices could fall from 2028 as supply overtakes demand
 2026-12-20,5614,5614,Singapore business sentiment for Q1 2027 improves moderately: Survey
 2026-12-20,5566,5566,Trump eyes US oil exports to China for first time in two years
-2026-12-20,5564,5564,Economists raise 2027 Singapore full-year growth forecast to 3.8% in latest MAS poll
+2026-12-20,5564,5620,Economists raise 2027 Singapore full-year growth forecast to 3.8% in latest MAS poll
 2026-12-20,5563,5622,"Asia stocks hit 3-week low, Oracle fails to soothe AI worries"
 2026-12-20,5561,5561,"China’s slowdown spreads across economy as factory output cools, domestic demand remains tepid"
 2026-12-20,5560,5647,"Nvidia halts China shipments of AI chips that comply with US export rules, sources say"
@@ -779,63 +779,72 @@ week_end,id,group,headline
 2026-12-20,5585,5585,"Oil slips on surplus concerns, even as Saudi Arabia cuts output"
 2026-12-20,5581,5581,Markets shouldn’t ignore Ukraine war risks in 2027
 2026-12-20,5743,5743,Japan exports rise 11.5% year/year in November
-2026-12-20,5741,5741,"Japan Dec manufacturing activity hits four-month high, PMI shows"
+2026-12-20,5741,5743,"Japan Dec manufacturing activity hits four-month high, PMI shows"
 2026-12-20,5739,5739,China's economy limps towards year-end as trade risks mount
 2026-12-20,5733,5733,Goldman Sachs expects Hormuz disruption to spur global energy investment
 2026-12-20,5724,5724,Dollar scales fresh highs on Fed rate hike bets; Swedish crown slides
-2026-12-20,5719,5647,Bankers who rode Asia data centre boom brace themselves for sharp slowdown
+2026-12-20,5719,5719,Bankers who rode Asia data centre boom brace themselves for sharp slowdown
 2026-12-20,5717,5622,"Asian stocks fall sharply as worries over AI trade, US rate hikes swirl"
-2026-12-20,5703,5647,US computer exports to South-east Asia surged before latest chip curbs
-2026-12-20,5687,5647,Bankers who rode South-east Asia data centre boom brace for sharp slowdown
-2026-12-20,5685,5647,Singapore sells less marine fuel in November on weaker low-sulphur oil sales
+2026-12-20,5703,5703,US computer exports to South-east Asia surged before latest chip curbs
+2026-12-20,5687,5719,Bankers who rode South-east Asia data centre boom brace for sharp slowdown
+2026-12-20,5685,5703,Singapore sells less marine fuel in November on weaker low-sulphur oil sales
 2026-12-20,5678,5678,Asia’s capex supercycle lives on
 2026-12-20,5677,5677,Indonesia’s central bank hikes rates again to defend rupiah
 2026-12-20,5675,5675,China’s home prices slide again despite big-city gains
-2026-12-20,5712,5712,Oracle jumps but US stocks decline as oil weighs
-2026-12-20,5710,5710,Oil prices edge higher on US inventory draw
-2026-12-20,5835,5835,Singapore's non-oil exports rise 28.3% in November as AI-related demand fuels electronics growth
-2026-12-20,5818,5733,Oil prices rise as Middle East tanker attacks revive supply concerns
-2026-12-20,5806,5768,Singapore’s key exports growth slows to 28.3% in November despite surge in electronics shipments
+2026-12-20,5712,6018,Oracle jumps but US stocks decline as oil weighs
+2026-12-20,5710,5585,Oil prices edge higher on US inventory draw
+2026-12-20,5835,5806,Singapore's non-oil exports rise 28.3% in November as AI-related demand fuels electronics growth
+2026-12-20,5818,5585,Oil prices rise as Middle East tanker attacks revive supply concerns
+2026-12-20,5806,5806,Singapore’s key exports growth slows to 28.3% in November despite surge in electronics shipments
 2026-12-20,5802,5802,China’s welfare crackdown risks squeezing the consumers it needs
-2026-12-20,5768,5768,Singapore key exports chart smaller-than-expected 28.3% rise in November as non-electronics contract
+2026-12-20,5768,5806,Singapore key exports chart smaller-than-expected 28.3% rise in November as non-electronics contract
 2026-12-20,5761,5622,Wave of AI deals lift Asian shares as oil gains
-2026-12-20,5813,5622,Indonesia central bank surprises with rate hike to defend ‘too cheap’ rupiah
+2026-12-20,5813,5677,Indonesia central bank surprises with rate hike to defend ‘too cheap’ rupiah
 2026-12-20,5812,5812,Singapore’s three data centre REITs fall amid growing doubts over AI spending
 2026-12-20,5783,5622,US: Wall Street opens higher as AI sector recovers
-2026-12-20,5781,5712,US business activity slows sharply as factory output contracts: survey
+2026-12-20,5781,5733,US business activity slows sharply as factory output contracts: survey
 2026-12-20,5778,5778,European shares slide as soft eurozone PMI data adds to growth fears
-2026-12-20,5777,5733,"Oil rebounds amid fresh Gulf attacks, signs sell-off overdone"
-2026-12-20,5929,5904,Micron warns of demand pressures even as it forecasts revenue above estimates
-2026-12-20,5926,5926,"Bank of Japan to raise rates to 31-year high, signal more hikes"
-2026-12-20,5921,5921,Japan's core consumer inflation jumps in November
-2026-12-20,5910,5910,"Stocks surge, Nasdaq jumps about 4% as tech powers rally"
-2026-12-20,5908,5926,"Bank of Japan to raise rates to 31-year high, signal more hikes"
-2026-12-20,5905,5921,Japan's core consumer inflation jumps in November
+2026-12-20,5777,5585,"Oil rebounds amid fresh Gulf attacks, signs sell-off overdone"
+2026-12-20,5929,5929,Micron warns of demand pressures even as it forecasts revenue above estimates
+2026-12-20,5926,5724,"Bank of Japan to raise rates to 31-year high, signal more hikes"
+2026-12-20,5921,5904,Japan's core consumer inflation jumps in November
+2026-12-20,5910,6010,"Stocks surge, Nasdaq jumps about 4% as tech powers rally"
+2026-12-20,5908,5724,"Bank of Japan to raise rates to 31-year high, signal more hikes"
+2026-12-20,5905,5904,Japan's core consumer inflation jumps in November
 2026-12-20,5904,5904,"Micron flags pressure on chip demand from export controls, China weakness"
-2026-12-20,5847,5910,Nvidia shares jump 12% as US Commerce Secretary Lutnick defends China chip controls
+2026-12-20,5847,5847,Nvidia shares jump 12% as US Commerce Secretary Lutnick defends China chip controls
 2026-12-20,5900,5622,"Asian stocks rally on wave of AI deals, oil climbs"
 2026-12-20,5879,5879,"Japanese firms in Singapore feel the pinch from higher costs, stiffer competition"
 2026-12-20,5860,5860,Bank of England wrong-foots investors by holding rates but could move in February
-2026-12-20,5856,5733,Oil gains on Gulf attacks and signs recent sell-off was overdone
-2026-12-20,5854,5904,Micron warns of demand pressures even as it forecasts revenue above estimates
-2026-12-20,5902,5733,Oil prices extend gains as Middle East tanker attacks fan supply concerns
+2026-12-20,5856,5585,Oil gains on Gulf attacks and signs recent sell-off was overdone
+2026-12-20,5854,5929,Micron warns of demand pressures even as it forecasts revenue above estimates
+2026-12-20,5902,5585,Oil prices extend gains as Middle East tanker attacks fan supply concerns
 2026-12-20,6022,6022,US stocks close higher for third day but Micron weighs on chip rally
-2026-12-20,5956,5733,Oil set for weekly gain on Middle East tanker attacks
+2026-12-20,5956,5585,Oil set for weekly gain on Middle East tanker attacks
 2026-12-20,6033,6033,"AI boom fuels stronger Dutch economic growth, central bank says"
 2026-12-20,6031,6031,From AI euphoria to anxiety: Nvidia's turbulent 2026 in five charts
-2026-12-20,6030,5904,"Micron slides as consumer market weakness, looming data-center regulations cloud outlook"
+2026-12-20,6030,5929,"Micron slides as consumer market weakness, looming data-center regulations cloud outlook"
 2026-12-20,6018,6018,"Asian stocks rise but AI worries linger, yen firms after BOJ hike"
 2026-12-20,6016,6016,Inflation and your daily essentials: What got cheaper or more expensive in Singapore in 2026
-2026-12-20,6015,5973,"Huawei targets over 2 million AI chips in 2027 but memory shortage threatens goal, sources say"
+2026-12-20,6015,6015,"Huawei targets over 2 million AI chips in 2027 but memory shortage threatens goal, sources say"
 2026-12-20,6010,6010,China stocks lose their lustre as AI euphoria gives way to hard reality
 2026-12-20,6007,6007,"Malaysia’s November exports rise 75.4% on year, largest monthly gain in decades"
-2026-12-20,5999,5973,"Trump downplays chance of US, China adopting joint AI guardrails"
-2026-12-20,5996,5926,"Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount"
+2026-12-20,5999,6015,"Trump downplays chance of US, China adopting joint AI guardrails"
+2026-12-20,5996,5724,"Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount"
 2026-12-20,5990,5990,"Malaysia’s November CPI rises 1.9% on year, slightly below forecast"
 2026-12-20,5973,5973,Malaysia’s exports grow at record pace in November on tech boom
 2026-12-20,5969,5969,Singapore banks suffer US$44 billion rout on AI lending fears
-2026-12-20,5965,5926,"US stocks: S&P 500, Nasdaq open subdued as Micron results halt AI rally"
+2026-12-20,5965,6022,"US stocks: S&P 500, Nasdaq open subdued as Micron results halt AI rally"
 2026-12-20,5962,5962,"With a new wave of attacks in Hormuz, insuring tankers in the Gulf just got more expensive"
-2026-12-20,6003,5733,Oil steadies after two-day jump as Iran steps up Gulf attacks
-2026-12-20,6002,5904,Micron slides over 6% after sales outlook fails to impress investors
+2026-12-20,6003,5585,Oil steadies after two-day jump as Iran steps up Gulf attacks
+2026-12-20,6002,5929,Micron slides over 6% after sales outlook fails to impress investors
 2026-12-20,6060,6060,US blacklists Megaspeed’s Indonesian unit and 46 others amid Nvidia chip crackdown
+2026-12-20,6115,6115,Wall Street’s China stock bets go awry after 20% market rout
+2026-12-20,6114,6114,China returns to fiscal austerity with growth goal in reach
+2026-12-20,6122,6060,US blacklists Megaspeed’s Indonesian unit and 46 others amid Nvidia chip crackdown
+2026-12-27,6123,6123,"Singapore inflation outlook in focus, banks under pressure"
+2026-12-27,6087,6087,Oil extends advance as Iran steps up tanker attacks in Mideast
+2026-12-27,6081,6087,Two tankers hit off Iraq as attacks on Mideast ships intensify
+2026-12-27,6098,6098,AI chip export controls pass US Senate in measure aimed at China
+2026-12-27,6095,6095,How the world economy weathered the oil shock
+2026-12-27,6092,6092,Tourists tipped to boost Singapore’s till takings while locals tighten belts in 2027
