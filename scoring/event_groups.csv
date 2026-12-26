@@ -846,21 +846,21 @@ week_end,id,group,headline
 2026-12-27,6087,6087,Oil extends advance as Iran steps up tanker attacks in Mideast
 2026-12-27,6081,6087,Two tankers hit off Iraq as attacks on Mideast ships intensify
 2026-12-27,6098,6098,AI chip export controls pass US Senate in measure aimed at China
-2026-12-27,6095,6095,How the world economy weathered the oil shock
-2026-12-27,6092,6092,Tourists tipped to boost Singapore’s till takings while locals tighten belts in 2027
+2026-12-27,6095,6185,How the world economy weathered the oil shock
+2026-12-27,6092,6123,Tourists tipped to boost Singapore’s till takings while locals tighten belts in 2027
 2026-12-27,6216,6098,Asian shares drift as US chip curb sours AI mood
 2026-12-27,6215,6215,"South Korea sees stronger economic growth next year, aims to target inequality"
-2026-12-27,6153,6098,Asian tech stocks may decline as AI rally wavers
+2026-12-27,6153,6153,Asian tech stocks may decline as AI rally wavers
 2026-12-27,6148,6098,US readies rule to bar Chinese companies from American cloud access
 2026-12-27,6143,6143,"World’s top capacitor maker Murata races to meet AI data centre demand, CEO says"
-2026-12-27,6252,6252,"Singapore’s labour market grows in Q3, but more AI-adopting firms report job cuts, reduced hiring"
-2026-12-27,6212,6252,Employment rises in Q3; retrenchments climb and job vacancies for PMETs fall
+2026-12-27,6252,6212,"Singapore’s labour market grows in Q3, but more AI-adopting firms report job cuts, reduced hiring"
+2026-12-27,6212,6212,Employment rises in Q3; retrenchments climb and job vacancies for PMETs fall
 2026-12-27,6210,6087,Oil prices up as Middle East attacks stoke supply uncertainty
-2026-12-27,6207,6252,More firms cutting hiring and headcount as they adopt AI: MOM survey
+2026-12-27,6207,6212,More firms cutting hiring and headcount as they adopt AI: MOM survey
 2026-12-27,6206,6206,"Bank of Japan likely to raise rates to 2% in 2027, says ex-central bank policymaker"
 2026-12-27,6199,6199,"China plans more proactive fiscal policy for 2027, CCTV says"
-2026-12-27,6197,6252,"Singapore total employment growth doubles in Q3, but retrenchments also pick up"
-2026-12-27,6190,6190,The AI productivity drag
+2026-12-27,6197,6212,"Singapore total employment growth doubles in Q3, but retrenchments also pick up"
+2026-12-27,6190,6123,The AI productivity drag
 2026-12-27,6185,6185,"BOJ to raise rates to 2% in 2027 then pause, ex-central bank policymaker says"
 2026-12-27,6180,6185,"India’s inflation broadens, raising odds of another RBI rate hike"
 2026-12-27,6160,6160,"Plantation stocks could rise on higher palm oil prices in 2027, but regulatory risks loom"
@@ -868,42 +868,44 @@ week_end,id,group,headline
 2026-12-27,6325,6098,"New US chip Bill threatens to widen tech war pain to suppliers, allies"
 2026-12-27,6324,6087,Oil prices fall slightly after Trump says no Iran attack plan
 2026-12-27,6309,6309,Asia-Europe LNG competition to keep market tight despite 2027 supply gains
-2026-12-27,6308,6185,"Bank of Japan agreed to keep raising rates, some want hike to neutral ‘soon’, October minutes show"
+2026-12-27,6308,6308,"Bank of Japan agreed to keep raising rates, some want hike to neutral ‘soon’, October minutes show"
 2026-12-27,6306,6306,Gold extends loss as rally in crude oil revives inflation risks
-2026-12-27,6295,6098,"US House approves broad chips export-control legislation, sends Bill to Trump"
+2026-12-27,6295,6087,"US House approves broad chips export-control legislation, sends Bill to Trump"
 2026-12-27,6293,6293,Intel wins major China AI chip commitments as Nvidia falters
 2026-12-27,6290,6098,"China slams US ‘frenzy’ of chip curbs, vows countermeasures"
-2026-12-27,6285,6285,"Singapore economy grows 3.9% a year from 2021 to 2025, but business costs climb"
+2026-12-27,6285,6123,"Singapore economy grows 3.9% a year from 2021 to 2025, but business costs climb"
 2026-12-27,6274,6098,"S&P 500, Nasdaq open lower as chip export-control bill hits AI trade"
 2026-12-27,6271,6098,"S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade"
 2026-12-27,6269,6087,Oil prices up more than 3% on escalating Middle East attacks
 2026-12-27,6265,6265,The coming US energy ‘emergency’ of 2027
-2026-12-27,6307,6307,"Oil edges lower with Trump-Eisenkot meet, ship attacks in focus"
-2026-12-27,6426,6459,Japan's key services inflation stays elevated in November
+2026-12-27,6307,6087,"Oil edges lower with Trump-Eisenkot meet, ship attacks in focus"
+2026-12-27,6426,6382,Japan's key services inflation stays elevated in November
 2026-12-27,6424,6087,Oil prices drop as supply fears recede after Trump rules out immediate Iran action
-2026-12-27,6459,6459,Singapore’s core inflation rises to 1.9% in November
-2026-12-27,6449,6449,"Fewer, pricier durians in Singapore as erratic weather disrupts Malaysian harvests"
+2026-12-27,6459,6382,Singapore’s core inflation rises to 1.9% in November
+2026-12-27,6449,6382,"Fewer, pricier durians in Singapore as erratic weather disrupts Malaysian harvests"
 2026-12-27,6433,6433,"Dollar gains as inflation, growth data back Fed hike bets"
-2026-12-27,6419,6459,"Singapore’s core inflation rises to 1.9% in November on services, food costs"
+2026-12-27,6419,6382,"Singapore’s core inflation rises to 1.9% in November on services, food costs"
 2026-12-27,6417,6417,"Global stocks rise ahead of US inflation data as AI doubts linger, but oil prices slip"
 2026-12-27,6407,6407,"Temu, Pinduoduo and Taobao: Are we importing China’s price war?"
 2026-12-27,6402,6402,MAS narrows 2026 core inflation forecast to 1.7%
 2026-12-27,6396,6396,The Middle East’s recovery hinges on Hormuz
 2026-12-27,6391,6391,"COEs for big cars plunge 30% to S$90,001, premiums for smaller cars fall 11% to S$115,001"
 2026-12-27,6389,6098,China mulls tightening rare-earth exports as US adds new chip curbs: sources
-2026-12-27,6382,6402,Economists reiterate MAS hold call after November core inflation beats expectations
+2026-12-27,6382,6382,Economists reiterate MAS hold call after November core inflation beats expectations
 2026-12-27,6378,6378,"US consumer spending picks up, core PCE inflation rises 0.2%"
 2026-12-27,6372,6372,"US, China to extend trade truce by 6 months, Bessent says"
 2026-12-27,6414,6087,Oil prices fall after Trump says no immediate plan on Iran
-2026-12-27,6505,6459,"Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes"
-2026-12-27,6496,6459,"Core inflation in Japan’s capital accelerates, cements case for more BOJ hikes"
+2026-12-27,6505,6382,"Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes"
+2026-12-27,6496,6382,"Core inflation in Japan’s capital accelerates, cements case for more BOJ hikes"
 2026-12-27,6521,6087,Oil steady as Iran fears ease; crude set for 40% annual gain
-2026-12-27,6517,6517,"BOJ chief highlights AI as key factor affecting rate-hike pace, timing"
-2026-12-27,6513,6513,Vietnam warns of power shortages in 2027 as demand surges
+2026-12-27,6517,6087,"BOJ chief highlights AI as key factor affecting rate-hike pace, timing"
+2026-12-27,6513,6382,Vietnam warns of power shortages in 2027 as demand surges
 2026-12-27,6488,6488,AI boom to dominate global credit in 2027: Fitch
 2026-12-27,6480,6480,US new-home sales slump to slowest pace in four years
 2026-12-27,6477,6477,Thai rice farmers face planting cuts despite surging prices
-2026-12-27,6473,6372,"AI boom to cool, petrochemical woes to persist: Singapore manufacturing’s uneven outlook for 2027"
+2026-12-27,6473,6473,"AI boom to cool, petrochemical woes to persist: Singapore manufacturing’s uneven outlook for 2027"
 2026-12-27,6466,6433,"Greenback gains as inflation, growth data back Fed hike bets"
 2026-12-27,6465,6465,Cost of flying in Asia-Pacific to stay high as airlines struggle to preserve margins
-2026-12-27,6493,6493,"US, China agree to extend trade truce for six months despite chip tensions"
+2026-12-27,6493,6372,"US, China agree to extend trade truce for six months despite chip tensions"
+2026-12-27,6532,6098,Trump says he will sign chip export control legislation
+2026-12-27,6541,6382,"Core inflation in Japan's capital hits 1-1/2 year high, cements case for more BOJ hikes"
